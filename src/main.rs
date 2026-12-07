@@ -23,6 +23,7 @@ struct Args {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    AuditFp(cmd::audit_fp::Args),
     Fmt(cmd::fmt::Args),
     List(cmd::list::Args),
     Dependencies(cmd::dependencies::Args),
@@ -173,6 +174,7 @@ fn main() -> Result<()> {
     let mut ctx = load_context()?;
 
     match args.command {
+        Command::AuditFp(args) => cmd::audit_fp::run(&ctx, args),
         Command::List(args) => cmd::list::run(&ctx, args),
         Command::Fmt(args) => cmd::fmt::run(&ctx, args),
         Command::Dependencies(args) => cmd::dependencies::run(&ctx, args),

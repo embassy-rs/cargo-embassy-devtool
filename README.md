@@ -29,6 +29,25 @@ Show all crates that depend on a specific crate.
 
 Build a specific crate or all crates if none specified.
 
+### `audit-fp [CRATE]...`
+
+Audit crates (all crates if none specified) for floating point math and 64-bit
+(or wider) integer division. On small embedded targets without an FPU or a
+hardware divider both pull in expensive compiler builtins.
+
+Findings are reported with file, line and a source excerpt. A finding can be
+suppressed with an `audit:allow` comment on the offending line or the line
+above it. Limitations: type inference is best-effort (field accesses and
+unannotated locals are not tracked) and macro bodies are only scanned for
+float literals/types and division with an explicitly wide operand.
+
+Options:
+
+- `--dependents` / `--dependencies`: also audit the dependents/dependencies of the given crates.
+- `--usize-is-64bit`: treat `usize`/`isize` division as 64-bit, for code running on 64-bit targets.
+- `--include-dev`: also audit `tests/`, `examples/`, `benches/` and `build.rs`.
+- `--warn-only`: report findings without failing the command.
+
 ### `semver-check <CRATE>`
 
 Run semantic version analysis to determine the minimum required version bump for a crate.

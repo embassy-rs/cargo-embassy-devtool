@@ -1,3 +1,4 @@
+pub mod audit_fp;
 pub mod build;
 pub mod bump;
 pub mod check;
